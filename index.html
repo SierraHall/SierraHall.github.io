@@ -498,6 +498,25 @@ footer .fine{font-size:12.5px;color:var(--fg-3);margin-top:16px;line-height:1.7}
   *{transition:none !important;animation:none !important}
   .rv{opacity:1 !important;transform:none !important}
 }
+
+/* People's Choice */
+.pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(322px,1fr));margin-top:48px;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.pc{background:var(--surface);padding:30px 26px 28px;display:flex;flex-direction:column;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.pc-kind{font-size:12.5px;color:var(--fg-3);margin-top:10px}
+.pc h3{font-size:22px;margin-top:6px}
+.pc dl{margin-top:16px;flex:1}
+.pc dl div{padding:11px 0;border-top:1px solid var(--rule)}
+.pc dt{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.pc dd{font-size:14.5px;color:var(--fg-2);margin:5px 0 0;line-height:1.55}
+.pc .go{margin-top:18px;font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;align-self:flex-start}
+@media (max-width:520px){
+  nav.top .wrap{gap:10px}
+  .mark{white-space:nowrap;font-size:15.5px}
+  .switch{gap:2px}
+  .switch button{padding-left:8px;padding-right:8px;font-size:11.5px;white-space:nowrap}
+  nav.top .wrap{padding-left:14px;padding-right:14px}
+}
+@media (max-width:380px){.mark{font-size:14px}.switch{padding:3px}.switch button{padding-left:6px;padding-right:6px;font-size:10.5px}}
 </style>
 </head>
 <body>
@@ -509,6 +528,7 @@ footer .fine{font-size:12.5px;color:var(--fg-3);margin-top:16px;line-height:1.7}
       <button role="tab" aria-selected="true" data-view="home">Home</button>
       <button role="tab" aria-selected="false" data-view="work">Work</button>
       <button role="tab" aria-selected="false" data-view="approach">Approach</button>
+      <button role="tab" aria-selected="false" data-view="people">People&rsquo;s Choice</button>
     </div>
   </div>
 </nav>
@@ -1361,10 +1381,82 @@ footer .fine{font-size:12.5px;color:var(--fg-3);margin-top:16px;line-height:1.7}
   </footer>
 </main>
 
+<!-- ================= PEOPLE'S CHOICE ================= -->
+<main id="people" hidden>
+
+  <section class="cs-hero dark">
+    <div class="wrap">
+      <p class="eyebrow">Sierra Hall / Selected Enablement Work</p>
+      <h1>People DO People.</h1>
+      <p class="sub">Technology doesn&rsquo;t create transformation. People do. My approach to technology begins with understanding the people, processes and environments it is meant to serve.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="rv head">
+        <p class="eyebrow">How I Teach, Enable And Explain</p>
+        <h2>Work Made For The People Who Have To Use It.</h2>
+        <p class="sub">Each piece says who it serves, the problem, my approach and what the audience takes away. Each is labeled as finished work, work in progress or a prototype. Confidential material is left out.</p>
+      </div>
+      <div class="pcs">
+        <article class="pc">
+          <span class="status s-live">Finished Document &middot; Featured Sample</span>
+          <p class="pc-kind">Making Complex Technology Understandable</p>
+          <h3>Grandma&rsquo;s Kitchen On Sunday</h3>
+          <dl><div><dt>Who It Serves</dt><dd>K&ndash;12 district leaders, staff and operations teams who are not technical.</dd></div><div><dt>The Problem</dt><dd>People were being asked to weigh in on identity and learning tools they could not picture.</dd></div><div><dt>My Approach</dt><dd>Every district tool became a station in a family kitchen. Microsoft Entra ID is the building, the keys and the locks. The other tools plug into it.</dd></div><div><dt>The Takeaway</dt><dd>A leader can ask good questions and make the decision without a translator.</dd></div></dl>
+          <a class="go" href="district-kitchen-one-pager.pdf" target="_blank" rel="noopener">Open the one-pager (PDF) &rarr;</a>
+        </article>
+        <article class="pc">
+          <span class="status s-live">Delivered &middot; District Work Product</span>
+          <p class="pc-kind">AI Literacy &amp; Enablement</p>
+          <h3>Educator AI Workflow Toolkit</h3>
+          <dl><div><dt>Who It Serves</dt><dd>Teachers and school staff.</dd></div><div><dt>The Problem</dt><dd>Staff needed a safe, repeatable way to start using AI in daily work.</dd></div><div><dt>My Approach</dt><dd>A guided five-step path with a template library, a prompt builder and a versioned prompt log. Human verification is required before any output is used or shared.</dd></div><div><dt>The Takeaway</dt><dd>A method staff can repeat on their own. Built for the district, so I do not own it independently and no adoption measurement is claimed. It shipped alongside in-house professional development for 219 staff.</dd></div></dl>
+          
+        </article>
+        <article class="pc">
+          <span class="status s-art">Approved At District Level &middot; Implementation In Progress</span>
+          <p class="pc-kind">Organizational Strategy &amp; Governance</p>
+          <h3>CORE</h3>
+          <dl><div><dt>Who It Serves</dt><dd>The leaders and staff of a K&ndash;12 district.</dd></div><div><dt>The Problem</dt><dd>Work had no clear owners, and a hand-tallied study of 234 staff responses showed the barrier was finding documentation, not missing software.</dd></div><div><dt>My Approach</dt><dd>Four pillars: culture and communication, operations and workflow governance, rostering and identity data, and execution and measurement.</dd></div><div><dt>The Takeaway</dt><dd>Every function has a named owner, and every issue raised gets a resolution and a date.</dd></div></dl>
+          <a class="go" href="#core" data-view="core">Read the case study &rarr;</a>
+        </article>
+        <article class="pc">
+          <span class="status s-art">Prototype &middot; Synthetic Data</span>
+          <p class="pc-kind">AI-Enabled Operations Proof Of Concept</p>
+          <h3>Operations Intelligence Hub</h3>
+          <dl><div><dt>Who It Serves</dt><dd>Directors who coordinate HR, payroll and administrative work.</dd></div><div><dt>The Problem</dt><dd>Showing how AI can route an inquiry while a person still makes the decision.</dd></div><div><dt>My Approach</dt><dd>One inquiry followed end to end: routed to a named owner, held at a human approval gate, then written into a status trail. Every record is fictional.</dd></div><div><dt>The Takeaway</dt><dd>A working example of AI that drafts and routes while people decide.</dd></div></dl>
+          <a class="go" href="https://operations-intelligence-hub.replit.app" target="_blank" rel="noopener">Enter the demo &rarr;</a>
+        </article>
+        <article class="pc">
+          <span class="status s-art">Framework &middot; Platform In Concept</span>
+          <p class="pc-kind">Leadership Philosophy</p>
+          <h3>People DO People&trade;</h3>
+          <dl><div><dt>Who It Serves</dt><dd>Leaders bringing new technology to their teams.</dd></div><div><dt>The Problem</dt><dd>Technology fails when people are not equipped to succeed with it.</dd></div><div><dt>My Approach</dt><dd>Find where the work breaks (knowledge, communication, leadership, process, technology or confidence) before anything is bought or built.</dd></div><div><dt>The Takeaway</dt><dd>A decision canvas that separates what AI may draft from what people must lead.</dd></div></dl>
+          <a class="go" href="#approach" data-view="approach">See the approach &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="dark">
+    <div class="wrap">
+      <div>
+        <h2>Every Rollout Starts with One Question: Are Your People Ready?</h2>
+        <p class="fine">Birmingham, AL &middot; open to remote &middot; implementation, adoption and technology delivery roles<br><a href="mailto:sierra.hall75@gmail.com" style="color:var(--champagne);text-decoration:none;border-bottom:1px solid rgba(216,183,136,.4)">sierra.hall75@gmail.com</a> &middot; <a href="https://www.linkedin.com/in/sierrahallprofessional" target="_blank" rel="noopener" style="color:var(--champagne);text-decoration:none;border-bottom:1px solid rgba(216,183,136,.4)">linkedin.com/in/sierrahallprofessional</a></p>
+      </div>
+      <div class="foot-cta">
+        <a class="btn btn-p" href="mailto:sierra.hall75@gmail.com?subject=Portfolio%20inquiry">Get in touch</a>
+        <a class="btn btn-s" href="sierra-hall-resume.pdf" target="_blank" rel="noopener">Download résumé</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
 <script>
 (function(){
   var syncs = [];
-  var views = {home:document.getElementById('home'), work:document.getElementById('work'), approach:document.getElementById('approach'), hibbett:document.getElementById('hibbett'), case:document.getElementById('case'), core:document.getElementById('core')};
+  var views = {home:document.getElementById('home'), work:document.getElementById('work'), approach:document.getElementById('approach'), hibbett:document.getElementById('hibbett'), case:document.getElementById('case'), core:document.getElementById('core'), people:document.getElementById('people')};
   function show(name){
     Object.keys(views).forEach(function(k){ views[k].hidden = (k !== name); });
     document.querySelectorAll('.switch button').forEach(function(b){
@@ -1387,6 +1479,10 @@ footer .fine{font-size:12.5px;color:var(--fg-3);margin-top:16px;line-height:1.7}
     e.preventDefault();
     show(t.dataset.view);
   });
+  // Direct links: sierrahall.github.io/#people opens that section.
+  function fromHash(){ var h = location.hash.slice(1); if(h && views[h]) show(h); }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 
   // Sector filter — the two controls stay in step so the page reads the same top to bottom.
   var sectorBtns = document.querySelectorAll('[data-sector-set]');
