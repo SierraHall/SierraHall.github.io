@@ -44,12 +44,12 @@ a{color:inherit}
 /* hero */
 .hero{background:var(--charcoal);color:var(--ivory);overflow:hidden;position:relative}
 .hero::after{content:"";position:absolute;right:-12%;top:-30%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(177,81,43,.42),transparent);pointer-events:none}
-.hero .wrap{padding-top:clamp(48px,8vw,104px);padding-bottom:clamp(44px,6vw,80px);position:relative;z-index:1}
+.hero .wrap{padding-top:clamp(36px,5vw,68px);padding-bottom:clamp(34px,4.4vw,58px);position:relative;z-index:1}
 .eyebrow{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--champagne);margin:0}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(58px,13.2vw,196px);line-height:.88;letter-spacing:-.045em;margin:26px 0 0}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(54px,11.4vw,164px);line-height:.88;letter-spacing:-.045em;margin:20px 0 0}
 h1 em{font-style:italic;font-weight:500;color:var(--champagne)}
 h1 .l2{display:block}
-.hero-foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;margin-top:clamp(34px,5vw,64px);align-items:end}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;margin-top:clamp(26px,3.6vw,46px);align-items:end}
 .belief{font-family:var(--serif);font-size:clamp(22px,2.6vw,34px);line-height:1.2;margin:0;letter-spacing:-.01em}
 .hero-foot p.sub{margin:0;color:rgba(244,241,235,.74);font-size:16px;max-width:46ch}
 .key{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0 0;padding:0;list-style:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,241,235,.62)}
@@ -69,8 +69,10 @@ h1 .l2{display:block}
 .stage img.screen{position:absolute;left:50%;top:50%;width:82%;transform:translate(-50%,-50%);box-shadow:0 26px 60px rgba(0,0,0,.45);border-radius:8px;border:6px solid #0d1113;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .tile:hover .stage img.paper,.tile:focus-visible .stage img.paper{transform:translateX(-50%) translateY(-4%) rotate(-1deg) scale(1.03)}
 .tile:hover .stage img.screen,.tile:focus-visible .stage img.screen{transform:translate(-50%,-52%) scale(1.035)}
-.open{position:absolute;left:16px;bottom:14px;z-index:2;background:var(--ivory);color:var(--ink);font-size:12px;font-weight:600;padding:8px 13px;border-radius:999px;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
-.tile:hover .open,.tile:focus-visible .open{opacity:1;transform:none}
+.stage img.wide{position:absolute;left:50%;top:50%;width:90%;transform:translate(-50%,-50%);box-shadow:0 26px 60px rgba(0,0,0,.4);border-radius:6px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .stage img.wide,.tile:focus-visible .stage img.wide{transform:translate(-50%,-52%) scale(1.035)}
+.open{position:absolute;left:16px;bottom:14px;z-index:2;background:var(--ivory);color:var(--ink);font-size:12px;font-weight:600;padding:8px 13px;border-radius:999px;transition:background .25s,color .25s}
+.tile:hover .open,.tile:focus-visible .open{background:var(--ink);color:var(--ivory)}
 .meta{display:flex;gap:14px;align-items:baseline;margin-top:18px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
 .num{font-family:var(--serif);font-size:15px;letter-spacing:0;color:var(--terracotta-deep);font-weight:600}
 .cat{color:rgba(21,24,26,.62)}
@@ -108,7 +110,7 @@ dialog.case[open]{animation:rise .38s cubic-bezier(.2,.7,.2,1)}
 .case-nav a,.x{font:inherit;font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;transition:background .2s,color .2s}
 .case-nav a:hover,.x:hover{background:var(--ink);color:var(--ivory)}
 .case-head{background:var(--c);color:var(--ivory);padding:clamp(34px,6vw,84px) clamp(18px,3vw,40px) clamp(30px,4.4vw,60px)}
-#people-do-people .case-head{color:var(--ink)}
+#whats-possible-with-ai .case-head{color:var(--ink)}
 .status{display:inline-block;margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:6px 12px}
 .case-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(40px,8vw,118px);line-height:.92;letter-spacing:-.04em;margin:22px 0 0;max-width:13ch;text-wrap:balance}
 .case-cat{margin:18px 0 0;font-size:clamp(15px,1.5vw,19px);opacity:.86}
@@ -148,7 +150,6 @@ footer li a:hover{color:var(--champagne);padding-left:6px}
   .hero-foot,.case-body,footer .wrap{grid-template-columns:minmax(0,1fr)}
   .story{position:static}
   .case-body{gap:30px}
-  .open{opacity:1;transform:none}
 }
 @media (max-width:640px){
   .grid{grid-template-columns:minmax(0,1fr)}
@@ -189,17 +190,23 @@ footer li a:hover{color:var(--champagne);padding-left:6px}
 
 <section class="show" id="work">
   <div class="wrap">
-    <div class="show-head"><h2>Eight Pieces, Made For The People Who Use Them</h2><p>Select a piece to open its case study.</p></div>
+    <div class="show-head"><h2>The Work Behind The Why.</h2><p>Select a piece to open its case study.</p></div>
     <ul class="grid">
+    <li><a class="tile" href="#operations-hub" style="--c:#5B3F52" aria-haspopup="dialog">
+      <span class="stage"><img class="screen" src="../oia-poster.jpg" alt="Opening frame of the Operations Intelligence Hub overview." loading="lazy" decoding="async"><span class="open" aria-hidden="true">Explore Project →</span></span>
+      <span class="meta"><span class="num">01</span><span class="cat">AI-Enabled Operations Proof Of Concept</span></span>
+      <span class="title">Operations Intelligence Hub</span>
+      <span class="line">A working prototype where AI routes the request and a person decides.</span>
+    </a></li>
     <li><a class="tile" href="#kitchen" style="--c:#B1512B" aria-haspopup="dialog">
-      <span class="stage"><img class="paper" src="img/kitchen-1.jpg" alt="First page of the District Kitchen one-pager, a table matching kitchen stations to district technology systems." loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open case study →</span></span>
-      <span class="meta"><span class="num">01</span><span class="cat">Making Complex Technology Understandable</span></span>
+      <span class="stage"><img class="wide" src="img/house.jpg" alt="Illustration of an open family kitchen under one roof: pantry, refrigerator, window over the sink, stove, island, menu board and front door." loading="lazy" decoding="async"><span class="open" aria-hidden="true">Explore Project →</span></span>
+      <span class="meta"><span class="num">02</span><span class="cat">Making Complex Technology Understandable</span></span>
       <span class="title">Grandma’s Kitchen On Sunday</span>
       <span class="line">Identity tools explained to district leaders as a family kitchen.</span>
     </a></li>
     <li><a class="tile" href="#parent-guide" style="--c:#1F3147" aria-haspopup="dialog">
-      <span class="stage"><img class="paper" src="img/guide-1.jpg" alt="The one-page Google Classroom Parent Access Guide." loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open case study →</span></span>
-      <span class="meta"><span class="num">02</span><span class="cat">Quick-Start Guide For Families</span></span>
+      <span class="stage"><img class="paper" src="img/guide-1.jpg" alt="The one-page Google Classroom Parent Access Guide." loading="lazy" decoding="async"><span class="open" aria-hidden="true">Explore Project →</span></span>
+      <span class="meta"><span class="num">03</span><span class="cat">Quick-Start Guide For Families</span></span>
       <span class="title">Google Classroom Parent Access Guide</span>
       <span class="line">One page that gets a parent into their child’s class updates.</span>
     </a></li>
@@ -207,40 +214,31 @@ footer li a:hover{color:var(--champagne);padding-left:6px}
       <span class="stage"><div class="art art-sheet" role="img" aria-label="Illustration of the workbook: four tabs named Start Here, Prompt Builder, Workflow Library and Prompt Log, above five steps: select task, add context, customize, review prompt, verify and complete.">
   <div class="sheet-steps"><span><b>1</b>Select task</span><span><b>2</b>Add context</span><span><b>3</b>Customize</span><span><b>4</b>Review prompt</span><span class="on"><b>5</b>Verify and complete</span></div>
   <div class="sheet-tabs"><i class="on">Start Here</i><i>Prompt Builder</i><i>Workflow Library</i><i>Prompt Log</i></div>
-</div><span class="open" aria-hidden="true">Open case study →</span></span>
-      <span class="meta"><span class="num">03</span><span class="cat">AI Literacy &amp; Enablement</span></span>
+</div><span class="open" aria-hidden="true">Explore Project →</span></span>
+      <span class="meta"><span class="num">04</span><span class="cat">AI Literacy &amp; Enablement</span></span>
       <span class="title">Educator AI Workflow Toolkit</span>
       <span class="line">A five-step prompt system where a person verifies every output.</span>
     </a></li>
     <li><a class="tile" href="#beyond-the-prompt" style="--c:#8A4B2A" aria-haspopup="dialog">
-      <span class="stage"><img class="paper" src="img/btp-1.jpg" alt="Cover of Beyond the Prompt, the educator’s guide to thinking, teaching and working with AI." loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open case study →</span></span>
-      <span class="meta"><span class="num">04</span><span class="cat">Educator Professional Development</span></span>
+      <span class="stage"><img class="paper" src="img/btp-1.jpg" alt="Cover of Beyond the Prompt, the educator’s guide to thinking, teaching and working with AI." loading="lazy" decoding="async"><span class="open" aria-hidden="true">Explore Project →</span></span>
+      <span class="meta"><span class="num">05</span><span class="cat">Educator Professional Development</span></span>
       <span class="title">Beyond The Prompt: Educator Field Guide</span>
       <span class="line">150 guided questions that teach teachers to think first and verify always.</span>
     </a></li>
     <li><a class="tile" href="#core" style="--c:#3E4A52" aria-haspopup="dialog">
-      <span class="stage"><img class="screen" src="img/roadmap-1.jpg" alt="The Roadmap slide: three phases named Stabilize, Align and Optimize." loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open case study →</span></span>
-      <span class="meta"><span class="num">05</span><span class="cat">Organizational Strategy &amp; Governance</span></span>
+      <span class="stage"><img class="screen" src="img/roadmap-1.jpg" alt="The Roadmap slide: three phases named Stabilize, Align and Optimize." loading="lazy" decoding="async"><span class="open" aria-hidden="true">Explore Project →</span></span>
+      <span class="meta"><span class="num">06</span><span class="cat">Organizational Strategy &amp; Governance</span></span>
       <span class="title">CORE</span>
       <span class="line">An operating model that gives every district function a named owner.</span>
     </a></li>
-    <li><a class="tile" href="#operations-hub" style="--c:#5B3F52" aria-haspopup="dialog">
-      <span class="stage"><img class="screen" src="../oia-poster.jpg" alt="Opening frame of the Operations Intelligence Hub overview." loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open case study →</span></span>
-      <span class="meta"><span class="num">06</span><span class="cat">AI-Enabled Operations Proof Of Concept</span></span>
-      <span class="title">Operations Intelligence Hub</span>
-      <span class="line">A working prototype where AI routes the request and a person decides.</span>
-    </a></li>
-    <li><a class="tile" href="#people-do-people" style="--c:#B08A3E" aria-haspopup="dialog">
-      <span class="stage"><div class="art art-pdp" role="img" aria-label="Illustration: the words People, DO, People, above six places work breaks: knowledge, communication, leadership, process, technology and confidence.">
-  <p class="pdp-big">People <em>DO</em> People</p>
-  <p class="pdp-gaps"><span>Knowledge</span><span>Communication</span><span>Leadership</span><span>Process</span><span>Technology</span><span>Confidence</span></p>
-</div><span class="open" aria-hidden="true">Open case study →</span></span>
-      <span class="meta"><span class="num">07</span><span class="cat">Leadership Philosophy</span></span>
-      <span class="title">People DO People™</span>
-      <span class="line">Find where the work breaks before anything is bought or built.</span>
+    <li><a class="tile" href="#whats-possible-with-ai" style="--c:#B08A3E" aria-haspopup="dialog">
+      <span class="stage"><img class="screen" src="img/wpai-1.jpg" alt="Slide titled Benefits for Districts and Staff, with one column for administrators and stakeholders and one for teachers and staff." loading="lazy" decoding="async"><span class="open" aria-hidden="true">Explore Project →</span></span>
+      <span class="meta"><span class="num">07</span><span class="cat">Making The Case For AI Adoption</span></span>
+      <span class="title">What’s Possible With AI</span>
+      <span class="line">The case for leading AI adoption, made to leaders and teachers in their own terms.</span>
     </a></li>
     <li><a class="tile" href="#architect-clarity" style="--c:#0E2A36" aria-haspopup="dialog">
-      <span class="stage"><img class="screen" src="img/clarity-tile.jpg" alt="Diagram with Operational Clarity at the center, connected to People, Process, Technology and AI." loading="lazy" decoding="async"><span class="open" aria-hidden="true">Open case study →</span></span>
+      <span class="stage"><img class="screen" src="img/clarity-tile.jpg" alt="Diagram with Operational Clarity at the center, connected to People, Process, Technology and AI." loading="lazy" decoding="async"><span class="open" aria-hidden="true">Explore Project →</span></span>
       <span class="meta"><span class="num">08</span><span class="cat">Digital Transformation &amp; Operational Clarity</span></span>
       <span class="title">How I Architect Clarity</span>
       <span class="line">Four stages that take a team from confusion to confident use.</span>
@@ -263,10 +261,29 @@ footer li a:hover{color:var(--champagne);padding-left:6px}
   </div>
 </footer>
 
-<dialog class="case" id="kitchen" aria-labelledby="t-kitchen" style="--c:#B1512B">
+<dialog class="case" id="operations-hub" aria-labelledby="t-operations-hub" style="--c:#5B3F52">
   <div class="case-bar">
     <span class="case-count">01 / 08</span>
-    <span class="case-nav"><a href="#architect-clarity" aria-label="Previous project">←</a><a href="#parent-guide" aria-label="Next project">→</a>
+    <span class="case-nav"><a href="#architect-clarity" aria-label="Previous project">←</a><a href="#kitchen" aria-label="Next project">→</a>
+    <button type="button" class="x" data-close>Close <span aria-hidden="true">✕</span></button></span>
+  </div>
+  <div class="case-head">
+    <p class="status">Prototype · Synthetic Data</p>
+    <h2 id="t-operations-hub">Operations Intelligence Hub</h2>
+    <p class="case-cat">AI-Enabled Operations Proof Of Concept</p>
+  </div>
+  <div class="case-body">
+    <div class="gallery"><figure><video src="../oia-overview.mp4" poster="../oia-poster.jpg" muted loop playsinline preload="none" controls aria-label="Overview of the Operations Intelligence Hub. Fictional data throughout."></video><figcaption>26-second silent overview. It illustrates the workflow and is not a recording of the running application.</figcaption></figure></div>
+    <div class="story">
+      <dl><div class="blk"><dt><span>01</span>Audience</dt><dd>Directors who coordinate HR, payroll and administrative work.</dd></div><div class="blk"><dt><span>02</span>Challenge</dt><dd>Showing how AI can route an inquiry while a person still makes the decision.</dd></div><div class="blk"><dt><span>03</span>Approach</dt><dd>Follow one inquiry end to end: routed to a named owner, held at a human approval gate, then written into a status trail.</dd></div><div class="blk"><dt><span>04</span>Solution</dt><dd>A director’s workspace with a guided tour, inbox routing with approval gates, an interactive org map and a department toolkit. External AI calls are disabled by design.</dd></div><div class="blk"><dt><span>05</span>Evidence</dt><dd>A live demo anyone can open. Every record is fictional, and each visitor gets a separate sandbox with no connected accounts.</dd></div></dl>
+      <div class="links"><a class="btn" href="https://operations-intelligence-hub.replit.app" target="_blank" rel="noopener">Enter the live demo <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </div>
+</dialog>
+<dialog class="case" id="kitchen" aria-labelledby="t-kitchen" style="--c:#B1512B">
+  <div class="case-bar">
+    <span class="case-count">02 / 08</span>
+    <span class="case-nav"><a href="#operations-hub" aria-label="Previous project">←</a><a href="#parent-guide" aria-label="Next project">→</a>
     <button type="button" class="x" data-close>Close <span aria-hidden="true">✕</span></button></span>
   </div>
   <div class="case-head">
@@ -275,16 +292,16 @@ footer li a:hover{color:var(--champagne);padding-left:6px}
     <p class="case-cat">Making Complex Technology Understandable</p>
   </div>
   <div class="case-body">
-    <div class="gallery"><figure><img class="g-doc" src="img/kitchen-1.jpg" alt="Page one: where every district tool lives in the kitchen." loading="lazy" decoding="async"><figcaption>Page one: where every district tool lives in the kitchen.</figcaption></figure><figure><img class="g-doc" src="img/kitchen-2.jpg" alt="Page two: how a daily shift runs, role by role, and a three-term cheat sheet." loading="lazy" decoding="async"><figcaption>Page two: how a daily shift runs, role by role, and a three-term cheat sheet.</figcaption></figure></div>
+    <div class="gallery"><figure><img class="g-screen" src="img/house.jpg" alt="The house everything lives in: one roof, one key, every tool in its place." loading="lazy" decoding="async"><figcaption>The house everything lives in: one roof, one key, every tool in its place.</figcaption></figure><figure><img class="g-doc" src="img/kitchen-1.jpg" alt="Page one: where every district tool lives in the kitchen." loading="lazy" decoding="async"><figcaption>Page one: where every district tool lives in the kitchen.</figcaption></figure><figure><img class="g-doc" src="img/kitchen-2.jpg" alt="Page two: how a daily shift runs, role by role, and a three-term cheat sheet." loading="lazy" decoding="async"><figcaption>Page two: how a daily shift runs, role by role, and a three-term cheat sheet.</figcaption></figure></div>
     <div class="story">
-      <dl><div class="blk"><dt><span>01</span>Audience</dt><dd>K–12 district leaders, staff and operations teams who are not technical.</dd></div><div class="blk"><dt><span>02</span>Challenge</dt><dd>People were being asked to weigh in on identity and learning tools they could not picture.</dd></div><div class="blk"><dt><span>03</span>Approach</dt><dd>Every district tool became a station in a family kitchen. Microsoft Entra ID is the building, the master keys and the locks. The other tools plug into it.</dd></div><div class="blk"><dt><span>04</span>Solution</dt><dd>A two-page, plain-English blueprint: where each tool lives, how a day runs for teachers, facilities crews, principals and district staff, and a cheat sheet that turns single sign-on into one keycard for every door.</dd></div><div class="blk"><dt><span>05</span>Evidence</dt><dd>The finished document, shown here in full. No outcome measurement is claimed.</dd></div></dl>
+      <dl><div class="blk"><dt><span>01</span>Audience</dt><dd>K–12 district leaders, staff and operations teams who are not technical.</dd></div><div class="blk"><dt><span>02</span>Challenge</dt><dd>People were being asked to weigh in on identity and learning tools they could not picture.</dd></div><div class="blk"><dt><span>03</span>Approach</dt><dd>Every district tool became a station in a family kitchen. Microsoft Entra ID is the building, the master keys and the locks. The other tools plug into it.</dd></div><div class="blk"><dt><span>04</span>Solution</dt><dd>A two-page, plain-English blueprint: where each tool lives, how a day runs for teachers, facilities crews, principals and district staff, and a cheat sheet that turns single sign-on into one keycard for every door.</dd></div><div class="blk"><dt><span>05</span>Evidence</dt><dd>The finished one-pager, shown here in full, with the illustration of the house. No outcome measurement is claimed.</dd></div></dl>
       <div class="links"><a class="btn" href="../district-kitchen-one-pager.pdf" target="_blank" rel="noopener">Open the one-pager (PDF) <span aria-hidden="true">↗</span></a></div>
     </div>
   </div>
 </dialog>
 <dialog class="case" id="parent-guide" aria-labelledby="t-parent-guide" style="--c:#1F3147">
   <div class="case-bar">
-    <span class="case-count">02 / 08</span>
+    <span class="case-count">03 / 08</span>
     <span class="case-nav"><a href="#kitchen" aria-label="Previous project">←</a><a href="#toolkit" aria-label="Next project">→</a>
     <button type="button" class="x" data-close>Close <span aria-hidden="true">✕</span></button></span>
   </div>
@@ -303,7 +320,7 @@ footer li a:hover{color:var(--champagne);padding-left:6px}
 </dialog>
 <dialog class="case" id="toolkit" aria-labelledby="t-toolkit" style="--c:#5E6B4A">
   <div class="case-bar">
-    <span class="case-count">03 / 08</span>
+    <span class="case-count">04 / 08</span>
     <span class="case-nav"><a href="#parent-guide" aria-label="Previous project">←</a><a href="#beyond-the-prompt" aria-label="Next project">→</a>
     <button type="button" class="x" data-close>Close <span aria-hidden="true">✕</span></button></span>
   </div>
@@ -325,7 +342,7 @@ footer li a:hover{color:var(--champagne);padding-left:6px}
 </dialog>
 <dialog class="case" id="beyond-the-prompt" aria-labelledby="t-beyond-the-prompt" style="--c:#8A4B2A">
   <div class="case-bar">
-    <span class="case-count">04 / 08</span>
+    <span class="case-count">05 / 08</span>
     <span class="case-nav"><a href="#toolkit" aria-label="Previous project">←</a><a href="#core" aria-label="Next project">→</a>
     <button type="button" class="x" data-close>Close <span aria-hidden="true">✕</span></button></span>
   </div>
@@ -344,8 +361,8 @@ footer li a:hover{color:var(--champagne);padding-left:6px}
 </dialog>
 <dialog class="case" id="core" aria-labelledby="t-core" style="--c:#3E4A52">
   <div class="case-bar">
-    <span class="case-count">05 / 08</span>
-    <span class="case-nav"><a href="#beyond-the-prompt" aria-label="Previous project">←</a><a href="#operations-hub" aria-label="Next project">→</a>
+    <span class="case-count">06 / 08</span>
+    <span class="case-nav"><a href="#beyond-the-prompt" aria-label="Previous project">←</a><a href="#whats-possible-with-ai" aria-label="Next project">→</a>
     <button type="button" class="x" data-close>Close <span aria-hidden="true">✕</span></button></span>
   </div>
   <div class="case-head">
@@ -361,51 +378,29 @@ footer li a:hover{color:var(--champagne);padding-left:6px}
     </div>
   </div>
 </dialog>
-<dialog class="case" id="operations-hub" aria-labelledby="t-operations-hub" style="--c:#5B3F52">
-  <div class="case-bar">
-    <span class="case-count">06 / 08</span>
-    <span class="case-nav"><a href="#core" aria-label="Previous project">←</a><a href="#people-do-people" aria-label="Next project">→</a>
-    <button type="button" class="x" data-close>Close <span aria-hidden="true">✕</span></button></span>
-  </div>
-  <div class="case-head">
-    <p class="status">Prototype · Synthetic Data</p>
-    <h2 id="t-operations-hub">Operations Intelligence Hub</h2>
-    <p class="case-cat">AI-Enabled Operations Proof Of Concept</p>
-  </div>
-  <div class="case-body">
-    <div class="gallery"><figure><video src="../oia-overview.mp4" poster="../oia-poster.jpg" muted loop playsinline preload="none" controls aria-label="Overview of the Operations Intelligence Hub. Fictional data throughout."></video><figcaption>26-second silent overview. It illustrates the workflow and is not a recording of the running application.</figcaption></figure></div>
-    <div class="story">
-      <dl><div class="blk"><dt><span>01</span>Audience</dt><dd>Directors who coordinate HR, payroll and administrative work.</dd></div><div class="blk"><dt><span>02</span>Challenge</dt><dd>Showing how AI can route an inquiry while a person still makes the decision.</dd></div><div class="blk"><dt><span>03</span>Approach</dt><dd>Follow one inquiry end to end: routed to a named owner, held at a human approval gate, then written into a status trail.</dd></div><div class="blk"><dt><span>04</span>Solution</dt><dd>A director’s workspace with a guided tour, inbox routing with approval gates, an interactive org map and a department toolkit. External AI calls are disabled by design.</dd></div><div class="blk"><dt><span>05</span>Evidence</dt><dd>A live demo anyone can open. Every record is fictional, and each visitor gets a separate sandbox with no connected accounts.</dd></div></dl>
-      <div class="links"><a class="btn" href="https://operations-intelligence-hub.replit.app" target="_blank" rel="noopener">Enter the live demo <span aria-hidden="true">↗</span></a></div>
-    </div>
-  </div>
-</dialog>
-<dialog class="case" id="people-do-people" aria-labelledby="t-people-do-people" style="--c:#B08A3E">
+<dialog class="case" id="whats-possible-with-ai" aria-labelledby="t-whats-possible-with-ai" style="--c:#B08A3E">
   <div class="case-bar">
     <span class="case-count">07 / 08</span>
-    <span class="case-nav"><a href="#operations-hub" aria-label="Previous project">←</a><a href="#architect-clarity" aria-label="Next project">→</a>
+    <span class="case-nav"><a href="#core" aria-label="Previous project">←</a><a href="#architect-clarity" aria-label="Next project">→</a>
     <button type="button" class="x" data-close>Close <span aria-hidden="true">✕</span></button></span>
   </div>
   <div class="case-head">
-    <p class="status">Framework · Platform In Concept</p>
-    <h2 id="t-people-do-people">People DO People™</h2>
-    <p class="case-cat">Leadership Philosophy</p>
+    <p class="status">Presentation · One Slide Shown</p>
+    <h2 id="t-whats-possible-with-ai">What’s Possible With AI</h2>
+    <p class="case-cat">Making The Case For AI Adoption</p>
   </div>
   <div class="case-body">
-    <div class="gallery"><figure><div class="g-art" style="--c:#B08A3E"><div class="art art-pdp" role="img" aria-label="Illustration: the words People, DO, People, above six places work breaks: knowledge, communication, leadership, process, technology and confidence.">
-  <p class="pdp-big">People <em>DO</em> People</p>
-  <p class="pdp-gaps"><span>Knowledge</span><span>Communication</span><span>Leadership</span><span>Process</span><span>Technology</span><span>Confidence</span></p>
-</div></div><figcaption>Illustration of the framework’s six places work breaks.</figcaption></figure></div>
+    <div class="gallery"><figure><img class="g-screen" src="img/wpai-1.jpg" alt="Benefits for districts and staff: one column for each audience." loading="lazy" decoding="async"><figcaption>Benefits for districts and staff: one column for each audience.</figcaption></figure></div>
     <div class="story">
-      <dl><div class="blk"><dt><span>01</span>Audience</dt><dd>Leaders bringing new technology to their teams.</dd></div><div class="blk"><dt><span>02</span>Challenge</dt><dd>Technology fails when people are not equipped to succeed with it.</dd></div><div class="blk"><dt><span>03</span>Approach</dt><dd>Find where the work breaks (knowledge, communication, leadership, process, technology or confidence) before anything is bought or built.</dd></div><div class="blk"><dt><span>04</span>Solution</dt><dd>A repeatable loop: listen, learn, locate gaps, leverage AI, lead change, measure adoption, improve. It comes with a decision canvas that separates what AI may draft from what people must lead.</dd></div><div class="blk"><dt><span>05</span>Evidence</dt><dd>My own framework. The platform built on it is still a concept.</dd></div></dl>
-      <div class="links"><a class="btn" href="../#approach">See the approach <span aria-hidden="true">→</span></a></div>
+      <dl><div class="blk"><dt><span>01</span>Audience</dt><dd>District administrators and stakeholders, and teachers and staff.</dd></div><div class="blk"><dt><span>02</span>Challenge</dt><dd>Making the case for leading AI adoption instead of reacting to it.</dd></div><div class="blk"><dt><span>03</span>Approach</dt><dd>Speak to each group in its own terms. Administrators see measurable growth, district-wide visibility and a stronger recruitment and retention story for the board. Teachers see professional growth, new tools with real classroom impact and a peer community.</dd></div><div class="blk"><dt><span>04</span>Solution</dt><dd>A presentation that closes on one shared line: We build. We sustain. All in. Together.</dd></div><div class="blk"><dt><span>05</span>Evidence</dt><dd>One slide from the presentation is shown. The rest of the deck is not included here, and no outcome is claimed.</dd></div></dl>
+      <div class="links"><p class="nolink">The full presentation is not public.</p></div>
     </div>
   </div>
 </dialog>
 <dialog class="case" id="architect-clarity" aria-labelledby="t-architect-clarity" style="--c:#0E2A36">
   <div class="case-bar">
     <span class="case-count">08 / 08</span>
-    <span class="case-nav"><a href="#people-do-people" aria-label="Previous project">←</a><a href="#kitchen" aria-label="Next project">→</a>
+    <span class="case-nav"><a href="#whats-possible-with-ai" aria-label="Previous project">←</a><a href="#operations-hub" aria-label="Next project">→</a>
     <button type="button" class="x" data-close>Close <span aria-hidden="true">✕</span></button></span>
   </div>
   <div class="case-head">
